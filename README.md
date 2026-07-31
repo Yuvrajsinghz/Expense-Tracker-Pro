@@ -6,6 +6,16 @@ This application helps users manage daily expenses by allowing them to add, view
 
 ---
 
+## 📦 Current Version
+
+**v1.2.0**
+
+### What's New?
+- Category-wise Expense Reports
+- Sort Expenses By Date
+- Sort Expenses By Amount
+- Improved Expense Analysis
+
 ## ✨ Features
 
 ### Expense Management
@@ -18,7 +28,9 @@ This application helps users manage daily expenses by allowing them to add, view
 - 🔍 Search By Category
 - 📅 Search By Date
 - 📊 Calculate Total Expenses
-- 🔢 Count Total Expense Records
+- 📈 Category-wise Expense Report
+- 📅 Sort Expenses By Date
+- 💰 Sort Expenses By Amount
 
 ### Data Persistence
 - 💾 Save Expenses To File
@@ -67,6 +79,11 @@ Expense-Tracker-Pro/
 - Linear Search
 - Data Persistence
 - CRUD Operations
+- STL Vector
+- STL Map
+- STL Sort
+- Lambda Functions / Custom Comparators
+- File Handling
 
 ---
 
@@ -90,13 +107,16 @@ Expense-Tracker-Pro/
 
 1. Add Expense
 2. View Expenses
-3. Total Expenses
-4. Search By Category
+3. View Category Wise Expenses
+4. Total Expenses
 5. Search By Date
-6. Edit Expense
-7. Delete Expense
-8. Reset All Expenses
-9. Exit
+6. Search By Category
+7. Sort By Date
+8. Sort By Amount
+9. Edit Expense
+10. Delete Expense
+11. Reset All Expenses
+12. Exit
 ```
 
 ---
@@ -138,10 +158,13 @@ This project helped me learn:
 
 ## 🚀 Future Improvements
 
-- Category-wise Expense Summary
+- Budget Tracking
 - Monthly Expense Reports
-- Sorting Expenses
+- Top Spending Category
+- Highest & Lowest Expense Analytics
 - CSV Export Support
+- Multiple User Profiles
+- Database Integration (SQLite/MySQL)
 - GUI Version using Qt/SFML
 
 ---

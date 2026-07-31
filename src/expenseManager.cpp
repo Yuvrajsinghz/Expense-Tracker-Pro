@@ -1,6 +1,9 @@
 #include "../include/expenseManager.h"
 #include <iostream>
 #include <fstream>
+#include <map>
+#include <algorithm>
+
 
 void ExpenseManager::addExpense()
 {
@@ -14,29 +17,29 @@ void ExpenseManager::addExpense()
     std::cout << "Enter Category: ";
     std::cin >> category;
 
-   std::cout << "Enter Amount: ";
+    std::cout << "Enter Amount: ";
 
-if(!(std::cin >> amount))
-{
-    std::cout << "Invalid input! Please enter a numeric value.\n";
+    if (!(std::cin >> amount))
+    {
+        std::cout << "Invalid input! Please enter a numeric value.\n";
 
-    std::cin.clear();
-    std::cin.ignore(10000, '\n');
+        std::cin.clear();
+        std::cin.ignore(10000, '\n');
 
-    return;
-}
+        return;
+    }
 
-if(amount <= 0)
-{
-    std::cout << "Amount must be greater than 0.\n";
-    return;
-}
+    if (amount <= 0)
+    {
+        std::cout << "Amount must be greater than 0.\n";
+        return;
+    }
 
-Expense expense(date, category, amount);
+    Expense expense(date, category, amount);
 
-expenses.push_back(expense);
+    expenses.push_back(expense);
 
-std::cout << "Expense Added Successfully!\n";
+    std::cout << "Expense Added Successfully!\n";
 }
 
 void ExpenseManager::viewExpenses()
@@ -267,4 +270,78 @@ void ExpenseManager::editExpense()
     saveToFile();
 
     std::cout << "Expense updated successfully!\n";
+}
+
+void ExpenseManager::categoryWiseReport(){
+     std::map<std::string, double> categoryTotal;
+
+    for (const auto& expense : expenses)
+    {
+        categoryTotal[expense.category] += expense.amount;
+    }
+
+    std::cout << "\n----- Category Wise Expenses -----\n";
+
+    for (const auto& entry : categoryTotal)
+    {
+        std::cout << entry.first << " : " << entry.second << '\n';
+    }
+}
+
+int dateToNumber(const std::string& date)
+{
+    int day = std::stoi(date.substr(0, 2));
+    int month = std::stoi(date.substr(3, 2));
+    int year = std::stoi(date.substr(6, 4));
+
+    return year * 10000 + month * 100 + day;
+} 
+
+void ExpenseManager::sortByDate()
+{
+    std::sort(expenses.begin(), expenses.end(),
+        [](const Expense& a, const Expense& b)
+        {
+            int dateA = dateToNumber(a.date);
+            int dateB = dateToNumber(b.date);
+
+            return dateA < dateB;
+        });
+
+    std::cout << "\nExpenses sorted by date successfully!\n";
+}
+
+void ExpenseManager::sortByAmount()
+{
+    int choice;
+
+    std::cout << "\n1. Low to High\n";
+    std::cout << "2. High to Low\n";
+    std::cout << "Enter choice: ";
+    std::cin >> choice;
+
+    if(choice == 1)
+    {
+        std::sort(expenses.begin(), expenses.end(),
+            [](const Expense& a, const Expense& b)
+            {
+                return a.amount < b.amount;
+            });
+    }
+    else if(choice == 2)
+    {
+        std::sort(expenses.begin(), expenses.end(),
+            [](const Expense& a, const Expense& b)
+            {
+                return a.amount > b.amount;
+            });
+    }
+    else
+    {
+        std::cout << "Invalid choice!\n";
+        return;
+    }
+
+    std::cout << "\nExpenses sorted successfully!\n";
+    viewExpenses();
 }

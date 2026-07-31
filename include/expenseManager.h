@@ -20,5 +20,8 @@ public:
     void searchByDate();
     void deleteExpense();
     void editExpense();
+    void categoryWiseReport();
+    void sortByDate();
+    void sortByAmount();
 };
 #endif
