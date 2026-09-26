@@ -6,7 +6,7 @@ This application helps users manage daily expenses by allowing them to add, view
 
 ---
 
-## 📦 Current Version
+## 📦 Current Version 
 
 **v1.2.0**
 
