@@ -5,7 +5,7 @@ A modern console-based Expense Tracker built in C++ using Object-Oriented Progra
 This application helps users manage daily expenses by allowing them to add, view, search, edit, delete, and persist expense records efficiently.
 
 ---
-
+ 
 ## 📦 Current Version 
 
 **v1.2.0**
